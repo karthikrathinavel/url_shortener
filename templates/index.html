@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>URL Shortener</title>
+        <style>
+            /* Reset and Base Styles */
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            }
+
+            body {
+                background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 100vh;
+                padding: 20px;
+            }
+
+            /* Container Card Styling */
+            body > h2 {
+                display: none; /* Hidden because we moved the title inside the styled layout view context */
+            }
+
+            .container-wrapper {
+                background-color: #ffffff;
+                padding: 40px;
+                border-radius: 12px;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+                width: 100%;
+                max-width: 480px;
+                text-align: center;
+            }
+
+            h2 {
+                color: #2d3748;
+                font-size: 28px;
+                margin-bottom: 24px;
+                font-weight: 700;
+            }
+
+            /* Form Layout */
+            form {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 16px;
+            }
+
+            label {
+                text-align: left;
+                font-size: 14px;
+                font-weight: 600;
+                color: #4a5568;
+                margin-bottom: -4px;
+            }
+
+            /* Input Field styling */
+            input[type="text"] {
+                width: 100%;
+                padding: 14px 16px;
+                font-size: 16px;
+                border: 2px solid #e2e8f0;
+                border-radius: 8px;
+                outline: none;
+                transition: all 0.3s ease;
+                color: #2d3748;
+                background-color: #f8fafc;
+            }
+
+            input[type="text"]:focus {
+                border-color: #4f46e5;
+                background-color: #ffffff;
+                box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+            }
+
+            input[type="text"]::placeholder {
+                color: #a0aec0;
+            }
+
+            /* Button Styling */
+            button {
+                background-color: #4f46e5;
+                color: #ffffff;
+                border: none;
+                padding: 14px 24px;
+                font-size: 16px;
+                font-weight: 600;
+                border-radius: 8px;
+                cursor: pointer;
+                transition: background-color 0.2s ease, transform 0.1s ease;
+                box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+            }
+
+            button:hover {
+                background-color: #4338ca;
+            }
+
+            button:active {
+                transform: scale(0.98);
+            }
+
+            /* Global styling fallback for the dynamic response string your Flask app returns */
+            body {
+                color: #2d3748;
+                font-size: 16px;
+                line-height: 1.6;
+            }
+
+            a {
+                color: #4f46e5;
+                text-decoration: none;
+                font-weight: 600;
+                word-break: break-all;
+            }
+
+            a:hover {
+                text-decoration: underline;
+                color: #4338ca;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container-wrapper">
+            <h2>URL Shortener</h2>
+            <form method="post" action="/shorten">
+                <label for="long_url">Enter URL:</label>
+                <input type="text" id="long_url" name="long_url" placeholder="https://example.com/very-long-link" required>
+                <button type="submit">Shorten</button>
+            </form>
+        </div>
+    </body>
+</html>
